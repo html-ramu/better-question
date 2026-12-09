@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Polisher — 10x AI Prompt &amp; Professional Question Rewriter</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-text-on: #ffffff;
+      --success: #047857;
+      --success-bright: #16a34a;
+      --success-soft: #ecfdf5;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --focus-ring: #2563eb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2640;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border: #334155;
+      --border-strong: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #1e3a5f;
+      --primary-text-on: #ffffff;
+      --success: #34d399;
+      --success-bright: #22c55e;
+      --success-soft: #064e3b;
+      --success-border: #10b981;
+      --warning: #fbbf24;
+      --warning-soft: #451a03;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --focus-ring: #93c5fd;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Skip link for keyboard & screen reader users */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 12px;
+      background: var(--primary);
+      color: var(--primary-text-on);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 1000;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Layout */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-text-on);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .icon-btn[aria-pressed="true"].sound-btn {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    /* Success Tick Banner */
+    .success-tick-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      border: 1.5px solid var(--success-border);
+      color: var(--success);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .success-tick-banner[hidden] {
+      display: none;
+    }
+
+    .success-tick-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--success-bright);
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    @keyframes tickPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      65% { transform: scale(1.18); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .success-tick-banner.pop .success-tick-circle {
+      animation: tickPop 0.35s ease-out;
+    }
+
+    /* Input Area */
+    .field-label {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .textarea-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Quick Examples */
+    .examples-wrap {
+      margin-top: 14px;
+    }
+
+    .examples-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    legend {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    .tone-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tone-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .tone-btn small {
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .tone-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tone-btn[aria-pressed="true"] {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tone-btn[aria-pressed="true"] small {
+      color: var(--text);
+    }
+
+    select, input[type="password"], input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+
+    .select-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Action Row */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: var(--primary-text-on);
+      font-family: inherit;
+      font-size: 0.96875rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 200px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    /* Error / Alert Banner */
+    .status-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .status-banner.info {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Results Section */
+    .results-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .result-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      background: var(--surface-alt);
+      transition: border-color 0.15s ease;
+    }
+
+    .result-card.featured {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .result-text {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-sm.copied {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Suggested Enhancements Panel */
+    .enhancements-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+    }
+
+    .enhancements-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .enhancements-header h3 {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .enhancements-sub {
+      margin: 0 0 12px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .enhancement-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .enh-chip {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .enh-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .enh-chip[aria-pressed="true"] {
+      background: var(--success-soft);
+      border-color: var(--success-bright);
+      color: var(--success);
+    }
+
+    /* Improvements List */
+    .improvements-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .improvements-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .improvements-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 4px;
+    }
+
+    .tip-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Optional AI Settings */
+    details.settings-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 14px 18px;
+    }
+
+    details.settings-panel summary {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 32px;
+    }
+
+    details.settings-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .settings-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* History */
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+    }
+
+    .history-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-raw {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: 0 0 4px;
+      word-break: break-word;
+    }
+
+    .history-polished {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Desktop Enhancements */
+    @media (min-width: 720px) {
+      main {
+        padding: 28px 20px 56px;
+        gap: 24px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .controls-grid {
+        grid-template-columns: 1.5fr 1fr;
+        align-items: start;
+      }
+
+      .tone-group {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .brand-text h1 {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Question Polisher</h1>
+          <p>Turn raw thoughts into 10x clearer AI prompts &amp; professional questions</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="soundToggle" class="icon-btn sound-btn" aria-label="Mute completion beep sound" aria-pressed="true">
+          <span id="soundIcon" aria-hidden="true">🔔</span>
+          <span id="soundLabel">Sound On</span>
+        </button>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Input Card -->
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="section-title">
+        <span>1. Type your rough question</span>
+        <span class="badge" id="engineBadge">10x Local Engine • AI Chat Default</span>
+      </h2>
+
+      <label for="rawInput" class="field-label">Raw or unpolished question</label>
+      <p id="rawHint" class="field-hint">Type naturally — half sentences or casual wording are fine. Press Ctrl + Enter to polish for AI chat.</p>
+      <textarea
+        id="rawInput"
+        aria-describedby="rawHint charCount"
+        placeholder="Example: sir my website not opening in phone pls tell why error coming..."
+      ></textarea>
+
+      <div class="textarea-meta">
+        <span id="charCount">0 characters</span>
+        <span id="detectedIntent">Intent: Ready to analyze</span>
+      </div>
+
+      <div class="examples-wrap">
+        <span class="examples-label" id="examples-label">Try an example:</span>
+        <div class="chip-row" role="group" aria-labelledby="examples-label">
+          <button type="button" class="chip-btn" data-example="sir my code not working pls tell why error coming in mobile">Code error help</button>
+          <button type="button" class="chip-btn" data-example="when u will send the website payment">Client payment follow-up</button>
+          <button type="button" class="chip-btn" data-example="which hosting is good and cheap for html site i am confused">Asking for advice</button>
+          <button type="button" class="chip-btn" data-example="can u explain what is api in simple way i dont understand">Concept explanation</button>
+          <button type="button" class="chip-btn" data-example="how to make my website accessible for screen reader nvda">Accessibility how-to</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <fieldset>
+          <legend>2. Choose your tone</legend>
+          <div class="tone-group" role="group" aria-label="Question tone">
+            <button type="button" class="tone-btn" data-tone="technical" aria-pressed="true">
+              <span>Technical / AI Prompt</span>
+              <small>10x structured for AI chat &amp; devs</small>
+            </button>
+            <button type="button" class="tone-btn" data-tone="professional" aria-pressed="false">
+              <span>Professional</span>
+              <small>Clear, polite &amp; workplace-ready</small>
+            </button>
+            <button type="button" class="tone-btn" data-tone="concise" aria-pressed="false">
+              <span>Concise &amp; Direct</span>
+              <small>Short, crisp for chat or WhatsApp</small>
+            </button>
+            <button type="button" class="tone-btn" data-tone="friendly" aria-pressed="false">
+              <span>Friendly &amp; Polite</span>
+              <small>Warm tone for peers or mentors</small>
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="select-group">
+          <div>
+            <label for="audienceSelect" class="field-label">Who are you asking?</label>
+            <select id="audienceSelect">
+              <option value="ai" selected>AI Assistant (Gemini / ChatGPT)</option>
+              <option value="general">Anyone / General</option>
+              <option value="manager">Boss / Manager</option>
+              <option value="client">Client / Customer</option>
+              <option value="mentor">Teacher / Mentor</option>
+            </select>
+          </div>
+          <div>
+            <label for="formatSelect" class="field-label">Where will you send it?</label>
+            <select id="formatSelect">
+              <option value="ai_chat" selected>AI Chat (Gemini / ChatGPT / Claude)</option>
+              <option value="chat">Chat / WhatsApp / Slack</option>
+              <option value="email">Email</option>
+              <option value="forum">Forum / Meeting / Q&amp;A</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="polishBtn" class="btn-primary">
+          <span>Polish My Question</span>
+        </button>
+        <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+      </div>
+
+      <div id="statusBanner" class="status-banner" role="alert"></div>
+    </section>
+
+    <!-- Results Card -->
+    <section class="card" aria-labelledby="results-heading" id="resultsSection">
+      <h2 id="results-heading" class="section-title">
+        <span>3. Polished versions</span>
+        <span class="badge badge-success" id="qualityBadge" hidden>Ready to use</span>
+      </h2>
+
+      <!-- Green Success Tick Banner -->
+      <div id="successTickBanner" class="success-tick-banner" role="status" aria-live="polite" hidden>
+        <span class="success-tick-circle" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span id="successTickText">Question polished 10x better — ready to paste into AI chat!</span>
+      </div>
+
+      <div id="resultsContainer" aria-live="polite" aria-atomic="false">
+        <div class="empty-state">
+          Type a rough question above or click an example, then press <strong>Polish My Question</strong>.
+        </div>
+      </div>
+
+      <!-- Suggested Suitable Enhancements -->
+      <div id="enhancementsContainer" class="enhancements-box" hidden>
+        <div class="enhancements-header">
+          <h3>Suggested Enhancements (Click to Add)</h3>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="applyAllEnhBtn" class="btn-sm">Apply All</button>
+            <button type="button" id="resetEnhBtn" class="btn-sm">Reset</button>
+          </div>
+        </div>
+        <p class="enhancements-sub">Toggle any suggestion below to automatically upgrade your polished prompt with extra instructions:</p>
+        <div id="enhancementChips" class="enhancement-chips" role="group" aria-label="Suggested prompt enhancements"></div>
+      </div>
+
+      <div id="improvementsContainer" class="improvements-box" hidden>
+        <h3>What improved</h3>
+        <ul id="improvementsList" class="improvements-list"></ul>
+        <div id="tipBox" class="tip-box" hidden></div>
+      </div>
+    </section>
+
+    <!-- Optional Gemini AI Settings -->
+    <details class="settings-panel">
+      <summary>
+        <span>Optional: Connect Gemini API Key for AI Rewriting</span>
+        <span class="badge" id="apiStatusBadge">Off (Local Mode)</span>
+      </summary>
+      <div class="settings-body">
+        <p class="field-hint" style="margin: 0;">
+          The built-in 10x local engine works immediately with zero setup. If you want live Gemini AI rewriting, paste a free Gemini API key from Google AI Studio. Your key stays only in this browser.
+        </p>
+        <div class="toggle-row">
+          <input type="checkbox" id="useAiToggle">
+          <label for="useAiToggle"><strong>Enable Gemini AI mode</strong> (falls back to Local Engine if offline or key is invalid)</label>
+        </div>
+        <div>
+          <label for="apiKeyInput" class="field-label">Gemini API Key</label>
+          <input type="password" id="apiKeyInput" autocomplete="off" placeholder="AIza...">
+        </div>
+        <div class="action-row" style="margin-top: 4px;">
+          <button type="button" id="saveApiBtn" class="btn-secondary">Save Key Locally</button>
+          <button type="button" id="removeApiBtn" class="btn-secondary">Remove Key</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- Recent History -->
+    <section class="card" aria-labelledby="history-heading">
+      <h2 id="history-heading" class="section-title">
+        <span>Recent questions</span>
+        <button type="button" id="clearHistoryBtn" class="btn-sm" hidden>Clear History</button>
+      </h2>
+      <div id="historyContainer">
+        <p class="empty-state" style="margin: 0;">Your polished questions will appear here for quick reuse.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live region for screen readers (NVDA) -->
+  <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM elements
+      const rawInput = document.getElementById('rawInput');
+      const charCount = document.getElementById('charCount');
+      const detectedIntentEl = document.getElementById('detectedIntent');
+      const polishBtn = document.getElementById('polishBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const audienceSelect = document.getElementById('audienceSelect');
+      const formatSelect = document.getElementById('formatSelect');
+      const resultsContainer = document.getElementById('resultsContainer');
+      const qualityBadge = document.getElementById('qualityBadge');
+      const successTickBanner = document.getElementById('successTickBanner');
+      const successTickText = document.getElementById('successTickText');
+      const enhancementsContainer = document.getElementById('enhancementsContainer');
+      const enhancementChips = document.getElementById('enhancementChips');
+      const applyAllEnhBtn = document.getElementById('applyAllEnhBtn');
+      const resetEnhBtn = document.getElementById('resetEnhBtn');
+      const improvementsContainer = document.getElementById('improvementsContainer');
+      const improvementsList = document.getElementById('improvementsList');
+      const tipBox = document.getElementById('tipBox');
+      const statusBanner = document.getElementById('statusBanner');
+      const historyContainer = document.getElementById('historyContainer');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const srAnnouncer = document.getElementById('srAnnouncer');
+      const toastEl = document.getElementById('toast');
+      const engineBadge = document.getElementById('engineBadge');
+      const apiStatusBadge = document.getElementById('apiStatusBadge');
+      const useAiToggle = document.getElementById('useAiToggle');
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      const saveApiBtn = document.getElementById('saveApiBtn');
+      const removeApiBtn = document.getElementById('removeApiBtn');
+      const toneButtons = Array.from(document.querySelectorAll('.tone-btn'));
+      const exampleButtons = Array.from(document.querySelectorAll('[data-example]'));
+
+      // App state — defaults to Technical AI Prompt + AI Assistant + AI Chat + Sound On
+      let state = {
+        tone: 'technical',
+        audience: 'ai',
+        format: 'ai_chat',
+        soundEnabled: true,
+        useAi: false,
+        apiKey: '',
+        history: [],
+        lastResults: null,
+        activeEnhancementIds: []
+      };
+
+      let toastTimer = null;
+      let audioCtx = null;
+
+      // Safe localStorage helpers
+      function storageGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      // Web Audio API pleasant success beep chime
+      function playSuccessBeep() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          // Two-note rising chime (C6 -> E6 / pleasant confirmation beep)
+          const notes = [
+            { freq: 659.25, start: 0, duration: 0.11 },
+            { freq: 880.0, start: 0.10, duration: 0.18 }
+          ];
+
+          notes.forEach((n) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+            gain.gain.setValueAtTime(0.001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.duration + 0.02);
+          });
+        } catch (e) {
+          // Audio playback blocked or unavailable; fail silently
+        }
+      }
+
+      function triggerSuccessVisual(message) {
+        successTickText.textContent = message;
+        successTickBanner.hidden = false;
+        successTickBanner.classList.remove('pop');
+        // Force reflow to restart animation cleanly
+        void successTickBanner.offsetWidth;
+        successTickBanner.classList.add('pop');
+      }
+
+      function announce(message) {
+        srAnnouncer.textContent = '';
+        window.setTimeout(() => {
+          srAnnouncer.textContent = message;
+        }, 40);
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+        announce(message);
+      }
+
+      function showBanner(type, message) {
+        statusBanner.className = 'status-banner show ' + type;
+        statusBanner.textContent = message;
+      }
+
+      function hideBanner() {
+        statusBanner.className = 'status-banner';
+        statusBanner.textContent = '';
+      }
+
+      // Theme & Sound toggles
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeToggle.setAttribute('aria-pressed', 'true');
+          themeToggle.setAttribute('aria-label', 'Switch to light theme');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Light';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeToggle.setAttribute('aria-pressed', 'false');
+          themeToggle.setAttribute('aria-label', 'Switch to dark theme');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Dark';
+        }
+        storageSet('qp_theme', theme);
+      }
+
+      function applySoundSetting(enabled) {
+        state.soundEnabled = Boolean(enabled);
+        soundToggle.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
+        soundToggle.setAttribute('aria-label', state.soundEnabled ? 'Mute completion beep sound' : 'Enable completion beep sound');
+        soundIcon.textContent = state.soundEnabled ? '🔔' : '🔕';
+        soundLabel.textContent = state.soundEnabled ? 'Sound On' : 'Muted';
+        storageSet('qp_sound', state.soundEnabled);
+      }
+
+      // Text cleanup, domain & intent detection
+      const WORD_FIXES = [
+        [/\bi\b/g, 'I'],
+        [/\bim\b/gi, "I'm"],
+        [/\bi'm\b/gi, "I'm"],
+        [/\bive\b/gi, "I've"],
+        [/\bdont\b/gi, "don't"],
+        [/\bcant\b/gi, "can't"],
+        [/\bwont\b/gi, "won't"],
+        [/\bdidnt\b/gi, "didn't"],
+        [/\bdoesnt\b/gi, "doesn't"],
+        [/\bisnt\b/gi, "isn't"],
+        [/\barent\b/gi, "aren't"],
+        [/\bhavent\b/gi, "haven't"],
+        [/\bhasnt\b/gi, "hasn't"],
+        [/\bpls\b|\bplz\b|\bplss\b/gi, 'please'],
+        [/\bu\b/gi, 'you'],
+        [/\bur\b/gi, 'your'],
+        [/\br\b/gi, 'are'],
+        [/\bthx\b|\btx\b|\bty\b/gi, 'thanks'],
+        [/\bwat\b/gi, 'what'],
+        [/\bwen\b/gi, 'when'],
+        [/\bwer\b/gi, 'where'],
+        [/\bbcz\b|\bbcuz\b|\bcoz\b|\bcuz\b/gi, 'because'],
+        [/\babt\b/gi, 'about'],
+        [/\bmsg\b/gi, 'message'],
+        [/\bprob\b/gi, 'problem'],
+        [/\bques\b/gi, 'question'],
+        [/\bdiff\b/gi, 'difference'],
+        [/\binfo\b/gi, 'information'],
+        [/\basap\b/gi, 'as soon as possible'],
+        [/\bapi\b/gi, 'API'],
+        [/\bhtml\b/gi, 'HTML'],
+        [/\bcss\b/gi, 'CSS'],
+        [/\bjs\b/gi, 'JavaScript'],
+        [/\bui\b/gi, 'UI'],
+        [/\bseo\b/gi, 'SEO'],
+        [/\burl\b/gi, 'URL'],
+        [/\bpdf\b/gi, 'PDF'],
+        [/\bnvda\b/gi, 'NVDA'],
+        [/\bgithub\b/gi, 'GitHub'],
+        [/\bvscode\b/gi, 'VS Code']
+      ];
+
+      function detectIntent(text) {
+        const lower = text.toLowerCase();
+        if (/(error|bug|issue|not working|not opening|broken|fail|crash|stuck|problem|wrong|fix)/.test(lower)) {
+          return { key: 'troubleshoot', label: 'Troubleshooting / Debugging' };
+        }
+        if (/(payment|invoice|salary|fee|price|cost|send|share|status|update|deadline|when will|when you will|when u will)/.test(lower)) {
+          return { key: 'followup', label: 'Status / Action Request' };
+        }
+        if (/(which is|better|best|recommend|suggest|should i|compare|vs\b|confused|option|choose|cheap|hosting)/.test(lower)) {
+          return { key: 'advice', label: 'Comparison & Recommendation' };
+        }
+        if (/(explain|what is|meaning|difference between|why does|why is|dont understand|don't understand|simple way)/.test(lower)) {
+          return { key: 'explain', label: 'Concept Explanation' };
+        }
+        if (/(how to|how do|how can|steps|way to|build|create|make|setup|set up|install|accessible)/.test(lower)) {
+          return { key: 'howto', label: 'How-To / Implementation' };
+        }
+        return { key: 'general', label: 'General Inquiry' };
+      }
+
+      function detectRole(text) {
+        const lower = text.toLowerCase();
+        if (/(nvda|screen reader|aria|accessible|accessibility|wcag)/.test(lower)) {
+          return 'a senior web accessibility (WCAG/NVDA) specialist';
+        }
+        if (/(html|css|js|javascript|code|website|site|api|hosting|github|mobile|error|bug|app|web)/.test(lower)) {
+          return 'a senior web developer and technical mentor';
+        }
+        if (/(payment|client|email|boss|manager|invoice|proposal|business)/.test(lower)) {
+          return 'an executive communication coach';
+        }
+        return 'an expert subject-matter specialist';
+      }
+
+      function getSuggestedEnhancements(intentKey) {
+        const bank = {
+          troubleshoot: [
+            {
+              id: 'enh-root-cause',
+              label: '+ Root cause & step-by-step fix',
+              addition: 'Identify the most likely root causes first, then walk me through the exact step-by-step fix.'
+            },
+            {
+              id: 'enh-code-copy',
+              label: '+ Complete copy-paste-ready code',
+              addition: 'Provide complete, copy-paste-ready code with no placeholders or omitted sections.'
+            },
+            {
+              id: 'enh-mobile-check',
+              label: '+ Mobile & browser checks',
+              addition: 'Include checks for mobile responsiveness, browser caching, and common device-specific issues.'
+            },
+            {
+              id: 'enh-context-slot',
+              label: '+ Add environment & error placeholders',
+              addition: 'Context details — Device/Browser: [e.g., Android Chrome] | Exact error message: [paste error here].'
+            }
+          ],
+          howto: [
+            {
+              id: 'enh-baby-steps',
+              label: '+ Beginner-friendly baby steps',
+              addition: 'Break the solution into small, numbered, beginner-friendly steps with clear verification checks after each step.'
+            },
+            {
+              id: 'enh-working-example',
+              label: '+ Working code / template',
+              addition: 'Include a complete, working example I can test immediately.'
+            },
+            {
+              id: 'enh-pitfalls',
+              label: '+ Common mistakes to avoid',
+              addition: 'Highlight the top 3 common mistakes beginners make here and how to avoid them.'
+            },
+            {
+              id: 'enh-a11y',
+              label: '+ Accessibility & mobile best practices',
+              addition: 'Ensure the solution follows mobile-first design and keyboard/screen-reader accessibility best practices.'
+            }
+          ],
+          advice: [
+            {
+              id: 'enh-pros-cons',
+              label: '+ Pros & cons comparison table',
+              addition: 'Compare the top 3 options in a clean table covering pricing, ease of use, pros, and cons.'
+            },
+            {
+              id: 'enh-free-tier',
+              label: '+ Free & budget-friendly options',
+              addition: 'Prioritize reliable free tiers or low-cost options without hidden renewal traps.'
+            },
+            {
+              id: 'enh-clear-pick',
+              label: '+ One clear final recommendation',
+              addition: 'End with one blunt, direct recommendation on which single option I should choose and why.'
+            },
+            {
+              id: 'enh-setup-steps',
+              label: '+ Quick-start next steps',
+              addition: 'Include a 3-step quick-start guide to get started with the winning option today.'
+            }
+          ],
+          explain: [
+            {
+              id: 'enh-plain-english',
+              label: '+ Simple everyday language',
+              addition: 'Explain this in plain, everyday English and avoid unnecessary technical jargon.'
+            },
+            {
+              id: 'enh-analogy',
+              label: '+ Real-world analogy & example',
+              addition: 'Use one relatable real-world analogy and one short practical example.'
+            },
+            {
+              id: 'enh-takeaways',
+              label: '+ 3-bullet summary',
+              addition: 'Finish with a 3-bullet quick summary I can remember easily.'
+            },
+            {
+              id: 'enh-quiz',
+              label: '+ Quick self-check question',
+              addition: 'Include 1 short check-your-understanding question at the end.'
+            }
+          ],
+          followup: [
+            {
+              id: 'enh-polite-firm',
+              label: '+ Polite yet firm wording',
+              addition: 'Keep the tone polite, professional, and firm so it encourages a prompt reply.'
+            },
+            {
+              id: 'enh-cta',
+              label: '+ Clear deadline / call-to-action',
+              addition: 'Include a clear call-to-action asking for a specific confirmation date.'
+            },
+            {
+              id: 'enh-variants',
+              label: '+ Short WhatsApp + Email versions',
+              addition: 'Give me both a 2-line WhatsApp message and a slightly longer email version.'
+            },
+            {
+              id: 'enh-subject',
+              label: '+ Add email subject line',
+              addition: 'Include a clear, professional email subject line.'
+            }
+          ],
+          general: [
+            {
+              id: 'enh-structured',
+              label: '+ Structured bullet-point answer',
+              addition: 'Organize the response with clear headings and concise bullet points for easy scanning.'
+            },
+            {
+              id: 'enh-example',
+              label: '+ Include practical example',
+              addition: 'Include at least one concrete, practical example.'
+            },
+            {
+              id: 'enh-direct',
+              label: '+ Direct, no-fluff answer',
+              addition: 'Keep the answer direct, practical, and free of generic filler.'
+            },
+            {
+              id: 'enh-next-steps',
+              label: '+ Actionable next steps',
+              addition: 'End with 2–3 concrete next steps I can take right away.'
+            }
+          ]
+        };
+        return bank[intentKey] || bank.general;
+      }
+
+      function cleanRawQuestion(raw) {
+        const changes = [];
+        let text = raw.trim().replace(/\s+/g, ' ');
+
+        // Remove leading casual greetings or filler
+        const fillerPattern = /^(?:(?:hi|hello|hey|sir|madam|ma'am|bro|dude|dear|actually|basically|sorry to bother|quick question|i have a doubt|one doubt|excuse me)[,:\s-]*)+/i;
+        if (fillerPattern.test(text)) {
+          text = text.replace(fillerPattern, '').trim();
+          changes.push('Removed informal openers and filler words.');
+        }
+
+        // Apply word & abbreviation fixes
+        const beforeFixes = text;
+        WORD_FIXES.forEach(([regex, replacement]) => {
+          text = text.replace(regex, replacement);
+        });
+        if (text !== beforeFixes) {
+          changes.push('Expanded shorthand and fixed grammar & technical capitalization.');
+        }
+
+        // Fix common casual English question word orders & remove redundant trailing ask
+        const beforeOrder = text;
+        text = text
+          .replace(/\bwhen you will\b/gi, 'when you will be able to')
+          .replace(/\bin phone\b/gi, 'on a mobile phone')
+          .replace(/\bin mobile\b/gi, 'on mobile devices')
+          .replace(/\bplease (?:tell|explain|help)(?: me)?\s+(?:why\s+)?(?:this\s+)?error(?: is)? coming\b/gi, 'and showing an error')
+          .replace(/\bwhy error coming\b/gi, 'why this error is occurring')
+          .replace(/\berror coming\b/gi, 'an error is occurring')
+          .replace(/\bnot working\b/gi, 'is not working as expected')
+          .replace(/\bnot opening\b/gi, 'is not opening properly')
+          .replace(/\bplease tell\b/gi, 'please explain')
+          .replace(/\btell me\b/gi, 'let me know')
+          .replace(/\bi am confused\b/gi, '')
+          .replace(/\bi don't understand\b/gi, '')
+          .replace(/\bin simple way\b/gi, 'in simple terms')
+          .replace(/\bcan you explain what is\b/gi, 'what')
+          .replace(/\bwhat is ([a-z0-9\s]+?) in simple terms\b/gi, 'what $1 is in simple terms')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (text !== beforeOrder) {
+          changes.push('Restructured phrasing for clear, natural, professional flow.');
+        }
+
+        // Strip trailing filler punctuation
+        text = text.replace(/[.?!,\s]+$/, '').trim();
+
+        let coreLower = text;
+        if (coreLower.length > 0 && !/^(I\b|I'|API|HTML|CSS|JavaScript|UI|SEO|URL|PDF|NVDA|GitHub|VS Code)/.test(coreLower)) {
+          coreLower = coreLower.charAt(0).toLowerCase() + coreLower.slice(1);
+        }
+
+        const coreSentence = text.length > 0 ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+        return { coreSentence, coreLower, changes };
+      }
+
+      function getGreeting(audience, format) {
+        if (format === 'email') {
+          if (audience === 'manager') return 'Hi [Manager Name],\n\n';
+          if (audience === 'client') return 'Hello [Client Name],\n\n';
+          if (audience === 'mentor') return 'Dear [Name],\n\n';
+          if (audience === 'ai') return '';
+          return 'Hello,\n\n';
+        }
+        return '';
+      }
+
+      function getSignoff(audience, format) {
+        if (format === 'email' && audience !== 'ai') {
+          return '\n\nThank you for your time.\nBest regards,\n[Your Name]';
+        }
+        return '';
+      }
+
+      function buildLocalPolished(raw, tone, audience, format) {
+        const intent = detectIntent(raw);
+        const role = detectRole(raw);
+        const { coreSentence, coreLower, changes } = cleanRawQuestion(raw);
+        const greeting = getGreeting(audience, format);
+        const signoff = getSignoff(audience, format);
+        const isAiMode = tone === 'technical' || audience === 'ai' || format === 'ai_chat';
+
+        let primary = '';
+        let quick = '';
+        let deepDive = '';
+
+        if (isAiMode) {
+          // 10x AI Prompt Upgrade — Role + Objective + Structured Output Request
+          if (intent.key === 'troubleshoot') {
+            primary = `Act as ${role}.\n\nProblem: ${coreSentence}.\n\nPlease:\n1. Identify the most likely root causes.\n2. Give me a clear, step-by-step fix I can follow immediately.\n3. Explain how to verify the issue is fully resolved.`;
+            quick = `I'm running into an issue where ${coreLower}. What are the most likely root causes, and what exact steps should I take to fix it?`;
+            deepDive = `Act as ${role}.\n\nIssue: ${coreSentence}.\n\nPlease diagnose this systematically: list the top 3 possible causes in order of likelihood, provide exact troubleshooting commands or code fixes for each, and tell me what specific error details I should check if the first fix doesn't resolve it.`;
+          } else if (intent.key === 'advice') {
+            primary = `Act as ${role}.\n\nDecision: I need help deciding on ${coreLower}.\n\nPlease:\n1. Compare the top 3 practical options (cost, reliability, ease of use).\n2. Highlight any hidden limitations or trade-offs.\n3. Give me one clear recommendation for the best overall choice.`;
+            quick = `Which option is best for ${coreLower}? Briefly compare the top choices and give me one clear recommendation.`;
+            deepDive = `Act as ${role}.\n\nGoal: Evaluate options for ${coreLower}.\n\nProvide a concise comparison table (Pros, Cons, Pricing, Best For), point out common beginner pitfalls, and recommend the best single option along with a quick 3-step setup plan.`;
+          } else if (intent.key === 'explain') {
+            primary = `Act as ${role}.\n\nTopic: Explain ${coreLower}.\n\nPlease:\n1. Start with a plain-English 2-sentence definition (no jargon).\n2. Explain how it works using a relatable real-world analogy.\n3. Show one practical example and 3 key takeaways.`;
+            quick = `Explain ${coreLower} in simple, everyday terms with one short real-world example.`;
+            deepDive = `Act as ${role}.\n\nPlease teach me ${coreLower} from scratch: give a simple overview, a step-by-step breakdown of how it works in practice, a real-world example, and common misconceptions to avoid.`;
+          } else if (intent.key === 'howto') {
+            const cleanGoal = coreLower.replace(/^how (to|do i|can i)\s+/i, '');
+            primary = `Act as ${role}.\n\nGoal: I want to ${cleanGoal}.\n\nPlease:\n1. Give me a clear, step-by-step implementation guide.\n2. Include any prerequisites or best practices I should follow.\n3. Provide a quick way to test and verify that it works properly.`;
+            quick = `What is the cleanest, step-by-step way to ${cleanGoal}? Include any key best practices.`;
+            deepDive = `Act as ${role}.\n\nObjective: ${coreSentence}.\n\nProvide a complete end-to-end guide broken into numbered steps, include copy-paste-ready examples or commands where relevant, call out common mistakes to avoid, and end with a verification checklist.`;
+          } else if (intent.key === 'followup') {
+            primary = `Act as ${role}.\n\nTask: Draft a polite, professional follow-up message regarding ${coreLower}.\n\nPlease:\n1. Keep the tone respectful, clear, and confident.\n2. Include a clear call-to-action asking for a status update or timeline.\n3. Provide a short version for WhatsApp/chat and a polished version for email.`;
+            quick = `Help me write a short, polite, and professional message asking about ${coreLower}.`;
+            deepDive = `Act as ${role}.\n\nPlease write 3 follow-up message options regarding ${coreLower}: (1) Friendly & brief for WhatsApp, (2) Formal & clear for email with a subject line, and (3) Polite but firm if there has already been a delay.`;
+          } else {
+            primary = `Act as ${role}.\n\nQuestion: ${coreSentence}.\n\nPlease provide a clear, structured, and actionable answer with practical examples and concrete next steps.`;
+            quick = `Please give me a clear, direct answer to this question: ${coreSentence}?`;
+            deepDive = `Act as ${role}.\n\nObjective: ${coreSentence}.\n\nBreak down your answer into key concepts, practical examples, potential edge cases to watch out for, and a short summary of recommended next steps.`;
+          }
+          changes.push('Upgraded into a structured 10x AI prompt with Role, Objective, and Output Format.');
+          changes.push('Added explicit step-by-step output constraints so AI chats answer accurately on the first try.');
+        } else {
+          // Human-to-human modes (Professional / Concise / Friendly)
+          if (intent.key === 'troubleshoot') {
+            primary = tone === 'concise'
+              ? `Could you help me troubleshoot this issue: ${coreLower}?`
+              : tone === 'friendly'
+                ? `Hi! I ran into a quick issue — ${coreLower}. Would you mind helping me figure out what might be causing it?`
+                : `I am experiencing an issue where ${coreLower}. Could you please help me identify what might be causing this and recommend the best way to resolve it?`;
+            quick = `Could you help me check why ${coreLower}?`;
+            deepDive = `${greeting}I hope you are doing well. I am currently running into an issue where ${coreLower}. Could you please guide me on the likely cause and the steps I should take to resolve it?${signoff}`;
+          } else if (intent.key === 'followup') {
+            primary = tone === 'concise'
+              ? `Could you please share a quick update regarding ${coreLower}?`
+              : tone === 'friendly'
+                ? `Hi! Just checking in to ask about ${coreLower}. Whenever you have a moment, could you let me know?`
+                : `Could you please provide an update regarding ${coreLower}, along with an expected timeline?`;
+            quick = `Quick check-in: could you share an update on ${coreLower}?`;
+            deepDive = `${greeting}I hope everything is going well on your end. I am writing to kindly follow up regarding ${coreLower}. Could you please let me know the current status or expected date so I can plan accordingly?${signoff}`;
+          } else if (intent.key === 'advice') {
+            primary = tone === 'concise'
+              ? `Which option would you recommend regarding ${coreLower}?`
+              : tone === 'friendly'
+                ? `I'd love your advice on this: ${coreLower}. Which option would you suggest I go with?`
+                : `I am looking for your recommendation regarding ${coreLower}. Could you suggest the most suitable option and briefly share why?`;
+            quick = `What would you recommend for: ${coreLower}?`;
+            deepDive = `${greeting}I am currently deciding on the best approach for the following: ${coreLower}. Based on your experience, which option would you recommend, and are there any trade-offs I should keep in mind?${signoff}`;
+          } else if (intent.key === 'explain') {
+            primary = tone === 'concise'
+              ? `Could you briefly explain ${coreLower}?`
+              : tone === 'friendly'
+                ? `Could you help me understand ${coreLower} with a simple example?`
+                : `Could you please explain ${coreLower} in clear, straightforward terms?`;
+            quick = `Could you explain ${coreLower} in simple terms?`;
+            deepDive = `${greeting}I am trying to build a clearer understanding of a topic and wanted to ask: could you please explain ${coreLower}? A short, practical example would also be very helpful.${signoff}`;
+          } else if (intent.key === 'howto') {
+            const cleanGoal = coreLower.replace(/^how (to|do i|can i)\s+/i, '');
+            primary = tone === 'concise'
+              ? `What is the best way to ${cleanGoal}?`
+              : tone === 'friendly'
+                ? `Could you share the easiest way to ${cleanGoal}?`
+                : `Could you please guide me on how to ${cleanGoal}?`;
+            quick = `Could you share the steps to ${cleanGoal}?`;
+            deepDive = `${greeting}I am working on a task and would appreciate your guidance on how to ${cleanGoal}. Could you please outline the recommended steps or point me to a helpful resource?${signoff}`;
+          } else {
+            const alreadyQuestion = /^(what|when|where|why|who|which|how|can|could|would|should|is|are|do|does|did|will)\b/i.test(coreLower);
+            primary = tone === 'concise'
+              ? (alreadyQuestion ? `${coreSentence}?` : `Could you clarify: ${coreLower}?`)
+              : tone === 'friendly'
+                ? (alreadyQuestion ? `Hi! Quick question — ${coreLower}?` : `Hi! Could you help me with something: ${coreLower}?`)
+                : (alreadyQuestion ? `Could you please clarify: ${coreLower}?` : `Could you please help me with the following question: ${coreLower}?`);
+            quick = alreadyQuestion ? `${coreSentence}?` : `Could you please clarify ${coreLower}?`;
+            deepDive = `${greeting}I hope you are doing well. I wanted to reach out with a quick question: ${coreLower}. Could you please share your thoughts or guidance when you have a moment?${signoff}`;
+          }
+          changes.push(`Framed the question in a ${tone} tone tailored for your selected audience.`);
+          changes.push('Added clear punctuation and a polite call-to-action.');
+        }
+
+        const tidy = (s) => s
+          .replace(/\?\?+/g, '?')
+          .replace(/\.\?/g, '?')
+          .replace(/:\s+could you/gi, ': ')
+          .replace(/\s+\?/g, '?')
+          .replace(/ {2,}/g, ' ')
+          .trim();
+
+        let tip = '';
+        const wordCount = raw.trim().split(/\s+/).length;
+        if (wordCount < 6) {
+          tip = 'Pro Tip: Your original question is quite brief. Click one or more Suggested Enhancements above to add context, constraints, or examples for an even stronger response.';
+        } else if (intent.key === 'troubleshoot' && !/(chrome|mobile|android|windows|line|error|message|code|version|nvda)/i.test(raw)) {
+          tip = 'Pro Tip: Adding the exact error message or device/browser name helps AI chat pinpoint the exact fix on the first try.';
+        }
+
+        const enhancements = getSuggestedEnhancements(intent.key);
+
+        return {
+          intentKey: intent.key,
+          intentLabel: intent.label,
+          source: '10x Local Engine',
+          versions: [
+            {
+              id: 'best',
+              title: isAiMode ? '10x Pro AI Prompt (Recommended)' : 'Best Match (' + tone.charAt(0).toUpperCase() + tone.slice(1) + ')',
+              baseText: tidy(primary),
+              featured: true
+            },
+            {
+              id: 'short',
+              title: isAiMode ? 'Quick AI Chat Prompt' : 'Short & Quick (Chat / WhatsApp)',
+              baseText: tidy(quick),
+              featured: false
+            },
+            {
+              id: 'detailed',
+              title: isAiMode ? 'Deep-Dive / Step-by-Step AI Prompt' : 'Polite & Detailed (Email-Ready)',
+              baseText: tidy(deepDive),
+              featured: false
+            }
+          ],
+          enhancements,
+          changes: Array.from(new Set(changes)),
+          tip
+        };
+      }
+
+      // Optional Gemini API polishing (upgraded for 10x prompts + suggested enhancements)
+      async function polishWithGemini(raw, tone, audience, format, apiKey) {
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+        const prompt = [
+          'You are an elite prompt engineer and communication coach. Rewrite the user\'s raw, unpolished question 10x better into 3 crystal-clear versions, and suggest 4 clickable prompt enhancements.',
+          'Return ONLY valid JSON with this exact shape:',
+          '{"intentLabel":"short category","versions":[{"title":"10x Pro AI Prompt","text":"..."},{"title":"Quick AI Chat Prompt","text":"..."},{"title":"Deep-Dive Prompt","text":"..."}],"enhancements":[{"label":"+ Short button label","addition":"One concise sentence to append to the prompt"}],"changes":["short bullet 1","short bullet 2"],"tip":"optional 1-sentence tip or empty string"}',
+          `Tone: ${tone}`,
+          `Audience: ${audience}`,
+          `Destination: ${format}`,
+          `Raw question: ${raw}`
+        ].join('\n');
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Gemini API returned status ' + response.status);
+        }
+
+        const data = await response.json();
+        const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+        if (!text) {
+          throw new Error('Empty response from Gemini API');
+        }
+
+        const parsed = JSON.parse(text);
+        if (!parsed.versions || !Array.isArray(parsed.versions) || parsed.versions.length === 0) {
+          throw new Error('Unexpected response format');
+        }
+
+        const intent = detectIntent(raw);
+        const enhancements = Array.isArray(parsed.enhancements) && parsed.enhancements.length > 0
+          ? parsed.enhancements.slice(0, 4).map((e, idx) => ({
+              id: 'ai-enh-' + idx,
+              label: e.label || ('+ Enhancement ' + (idx + 1)),
+              addition: e.addition || ''
+            }))
+          : getSuggestedEnhancements(intent.key);
+
+        return {
+          intentKey: intent.key,
+          intentLabel: parsed.intentLabel || 'AI Analyzed',
+          source: 'Gemini AI',
+          versions: parsed.versions.slice(0, 3).map((v, idx) => ({
+            id: 'ai-' + idx,
+            title: v.title || ('Option ' + (idx + 1)),
+            baseText: v.text || '',
+            featured: idx === 0
+          })),
+          enhancements,
+          changes: Array.isArray(parsed.changes) ? parsed.changes : ['Rewritten 10x clearer with structured intent and output format.'],
+          tip: parsed.tip || ''
+        };
+      }
+
+      // Build final text with any toggled Suggested Enhancements applied
+      function getEnhancedText(baseText, isFeatured) {
+        if (!state.lastResults || !state.activeEnhancementIds.length) {
+          return baseText;
+        }
+        const selected = state.lastResults.enhancements.filter((e) =>
+          state.activeEnhancementIds.includes(e.id) && e.addition
+        );
+        if (!selected.length) return baseText;
+
+        if (isFeatured) {
+          const lines = selected.map((e) => '- ' + e.addition).join('\n');
+          return baseText + '\n\nAdditional Requirements:\n' + lines;
+        }
+        return baseText + ' ' + selected.map((e) => e.addition).join(' ');
+      }
+
+      // Copy helper with fallback
+      function copyText(text, buttonEl, label) {
+        const onSuccess = () => {
+          buttonEl.classList.add('copied');
+          const original = buttonEl.getAttribute('data-original-label') || 'Copy';
+          buttonEl.textContent = '✓ Copied!';
+          showToast('Copied ' + label + ' to clipboard');
+          setTimeout(() => {
+            buttonEl.classList.remove('copied');
+            buttonEl.textContent = original;
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (e) {
+          showToast('Could not copy automatically. Please select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Speech synthesis helper
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Read aloud is not supported in this browser.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.98;
+        window.speechSynthesis.speak(utterance);
+        showToast('Reading question aloud');
+      }
+
+      // Render Suggested Enhancement Chips
+      function renderEnhancements(enhancements) {
+        if (!enhancements || !enhancements.length) {
+          enhancementsContainer.hidden = true;
+          return;
+        }
+
+        enhancementChips.innerHTML = '';
+        enhancements.forEach((enh) => {
+          const active = state.activeEnhancementIds.includes(enh.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'enh-chip';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.textContent = active ? '✓ ' + enh.label.replace(/^\+\s*/, '') : enh.label;
+          btn.addEventListener('click', () => {
+            if (state.activeEnhancementIds.includes(enh.id)) {
+              state.activeEnhancementIds = state.activeEnhancementIds.filter((id) => id !== enh.id);
+              announce('Removed enhancement: ' + enh.label);
+            } else {
+              state.activeEnhancementIds = [...state.activeEnhancementIds, enh.id];
+              announce('Added enhancement: ' + enh.label);
+            }
+            renderEnhancements(state.lastResults.enhancements);
+            renderResultCards(state.lastResults);
+          });
+          enhancementChips.appendChild(btn);
+        });
+
+        enhancementsContainer.hidden = false;
+      }
+
+      // Render only the cards (used both on fresh polish and when toggling enhancements)
+      function renderResultCards(result) {
+        resultsContainer.innerHTML = '';
+        const grid = document.createElement('div');
+        grid.className = 'results-grid';
+
+        result.versions.forEach((v) => {
+          const finalText = getEnhancedText(v.baseText, v.featured);
+
+          const card = document.createElement('article');
+          card.className = 'result-card' + (v.featured ? ' featured' : '');
+
+          const header = document.createElement('div');
+          header.className = 'result-header';
+
+          const label = document.createElement('span');
+          label.className = 'result-label';
+          label.textContent = v.title;
+          header.appendChild(label);
+
+          if (v.featured) {
+            const star = document.createElement('span');
+            star.className = 'badge badge-success';
+            star.textContent = state.activeEnhancementIds.length
+              ? '10x Enhanced (+' + state.activeEnhancementIds.length + ')'
+              : 'Ready for AI Chat';
+            header.appendChild(star);
+          }
+
+          const p = document.createElement('p');
+          p.className = 'result-text';
+          p.textContent = finalText;
+
+          const actions = document.createElement('div');
+          actions.className = 'result-actions';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-sm';
+          copyBtn.textContent = 'Copy for AI Chat';
+          copyBtn.setAttribute('data-original-label', 'Copy for AI Chat');
+          copyBtn.setAttribute('aria-label', 'Copy ' + v.title);
+          copyBtn.addEventListener('click', () => copyText(finalText, copyBtn, v.title));
+
+          const listenBtn = document.createElement('button');
+          listenBtn.type = 'button';
+          listenBtn.className = 'btn-sm';
+          listenBtn.textContent = 'Read Aloud';
+          listenBtn.setAttribute('aria-label', 'Read aloud ' + v.title);
+          listenBtn.addEventListener('click', () => speakText(finalText));
+
+          const useAsInputBtn = document.createElement('button');
+          useAsInputBtn.type = 'button';
+          useAsInputBtn.className = 'btn-sm';
+          useAsInputBtn.textContent = 'Edit Further';
+          useAsInputBtn.addEventListener('click', () => {
+            rawInput.value = finalText;
+            updateInputMeta();
+            rawInput.focus();
+            showToast('Loaded into input box for further editing');
+          });
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(listenBtn);
+          actions.appendChild(useAsInputBtn);
+
+          card.appendChild(header);
+          card.appendChild(p);
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+
+        resultsContainer.appendChild(grid);
+      }
+
+      // Render full polished results
+      function renderResults(result, options) {
+        const opts = options || {};
+        state.lastResults = result;
+        state.activeEnhancementIds = [];
+
+        renderResultCards(result);
+        renderEnhancements(result.enhancements);
+
+        qualityBadge.hidden = false;
+        qualityBadge.textContent = result.source + ' • ' + result.intentLabel;
+
+        // Render improvements
+        improvementsList.innerHTML = '';
+        result.changes.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          improvementsList.appendChild(li);
+        });
+
+        if (result.tip) {
+          tipBox.textContent = result.tip;
+          tipBox.hidden = false;
+        } else {
+          tipBox.hidden = true;
+        }
+        improvementsContainer.hidden = false;
+
+        // Green success tick + beep alert
+        const destLabel = state.format === 'ai_chat' || state.audience === 'ai'
+          ? 'Question polished 10x better — ready to paste into AI chat!'
+          : 'Question polished successfully — 3 versions ready!';
+        triggerSuccessVisual(destLabel);
+
+        if (opts.playSound) {
+          playSuccessBeep();
+        }
+
+        if (opts.announceResult !== false) {
+          announce(destLabel + ' Recommended version: ' + result.versions[0].baseText);
+        }
+      }
+
+      // History management
+      function addToHistory(raw, bestPolished, tone) {
+        const entry = {
+          id: Date.now(),
+          raw,
+          polished: bestPolished,
+          tone
+        };
+        state.history = [entry, ...state.history.filter((h) => h.raw !== raw)].slice(0, 8);
+        storageSet('qp_history', state.history);
+        renderHistory();
+      }
+
+      function renderHistory() {
+        if (!state.history.length) {
+          historyContainer.innerHTML = '<p class="empty-state" style="margin: 0;">Your polished questions will appear here for quick reuse.</p>';
+          clearHistoryBtn.hidden = true;
+          return;
+        }
+
+        clearHistoryBtn.hidden = false;
+        const ul = document.createElement('ul');
+        ul.className = 'history-list';
+
+        state.history.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'history-item';
+
+          const content = document.createElement('div');
+          content.className = 'history-content';
+
+          const rawP = document.createElement('p');
+          rawP.className = 'history-raw';
+          rawP.textContent = 'Raw: "' + item.raw + '"';
+
+          const polP = document.createElement('p');
+          polP.className = 'history-polished';
+          polP.textContent = item.polished;
+
+          content.appendChild(rawP);
+          content.appendChild(polP);
+
+          const actions = document.createElement('div');
+          actions.style.display = 'flex';
+          actions.style.gap = '6px';
+          actions.style.flexShrink = '0';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-sm';
+          copyBtn.textContent = 'Copy';
+          copyBtn.setAttribute('data-original-label', 'Copy');
+          copyBtn.addEventListener('click', () => copyText(item.polished, copyBtn, 'saved question'));
+
+          const reuseBtn = document.createElement('button');
+          reuseBtn.type = 'button';
+          reuseBtn.className = 'btn-sm';
+          reuseBtn.textContent = 'Load';
+          reuseBtn.addEventListener('click', () => {
+            rawInput.value = item.raw;
+            setTone(item.tone || 'technical');
+            updateInputMeta();
+            handlePolish(true);
+            rawInput.focus();
+          });
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(reuseBtn);
+
+          li.appendChild(content);
+          li.appendChild(actions);
+          ul.appendChild(li);
+        });
+
+        historyContainer.innerHTML = '';
+        historyContainer.appendChild(ul);
+      }
+
+      // State updates
+      function setTone(tone) {
+        state.tone = tone;
+        toneButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-tone') === tone;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function updateInputMeta() {
+        const val = rawInput.value;
+        const len = val.trim().length;
+        charCount.textContent = len + (len === 1 ? ' character' : ' characters');
+        if (len > 3) {
+          const intent = detectIntent(val);
+          detectedIntentEl.textContent = 'Detected: ' + intent.label;
+        } else {
+          detectedIntentEl.textContent = 'Intent: Ready to analyze';
+        }
+      }
+
+      function updateApiBadges() {
+        if (state.useAi && state.apiKey) {
+          engineBadge.textContent = 'Gemini AI Connected • AI Chat Mode';
+          apiStatusBadge.textContent = 'Active (Gemini AI)';
+        } else {
+          engineBadge.textContent = '10x Local Engine • AI Chat Default';
+          apiStatusBadge.textContent = 'Off (Local Mode)';
+        }
+      }
+
+      // Main polish action
+      async function handlePolish(playSound = true) {
+        hideBanner();
+        const raw = rawInput.value.trim();
+        if (!raw) {
+          showBanner('error', 'Please type a rough question first, or pick one of the examples above.');
+          rawInput.focus();
+          return;
+        }
+
+        state.audience = audienceSelect.value;
+        state.format = formatSelect.value;
+
+        if (state.useAi && state.apiKey) {
+          polishBtn.disabled = true;
+          polishBtn.textContent = 'Polishing with Gemini AI...';
+          try {
+            const aiResult = await polishWithGemini(raw, state.tone, state.audience, state.format, state.apiKey);
+            renderResults(aiResult, { playSound });
+            addToHistory(raw, aiResult.versions[0].baseText, state.tone);
+          } catch (err) {
+            const fallbackResult = buildLocalPolished(raw, state.tone, state.audience, state.format);
+            renderResults(fallbackResult, { playSound });
+            addToHistory(raw, fallbackResult.versions[0].baseText, state.tone);
+            showBanner('info', 'Could not reach Gemini API, so your question was polished using the 10x Local Engine.');
+          } finally {
+            polishBtn.disabled = false;
+            polishBtn.textContent = 'Polish My Question';
+          }
+          return;
+        }
+
+        const result = buildLocalPolished(raw, state.tone, state.audience, state.format);
+        renderResults(result, { playSound });
+        addToHistory(raw, result.versions[0].baseText, state.tone);
+      }
+
+      // Event Listeners
+      rawInput.addEventListener('input', () => {
+        hideBanner();
+        updateInputMeta();
+      });
+
+      rawInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          handlePolish(true);
+        }
+      });
+
+      toneButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setTone(btn.getAttribute('data-tone'));
+          if (rawInput.value.trim()) {
+            handlePolish(true);
+          }
+        });
+      });
+
+      audienceSelect.addEventListener('change', () => {
+        state.audience = audienceSelect.value;
+        if (rawInput.value.trim() && state.lastResults) {
+          handlePolish(true);
+        }
+      });
+
+      formatSelect.addEventListener('change', () => {
+        state.format = formatSelect.value;
+        if (rawInput.value.trim() && state.lastResults) {
+          handlePolish(true);
+        }
+      });
+
+      exampleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rawInput.value = btn.getAttribute('data-example');
+          updateInputMeta();
+          handlePolish(true);
+        });
+      });
+
+      polishBtn.addEventListener('click', () => handlePolish(true));
+
+      applyAllEnhBtn.addEventListener('click', () => {
+        if (!state.lastResults || !state.lastResults.enhancements.length) return;
+        state.activeEnhancementIds = state.lastResults.enhancements.map((e) => e.id);
+        renderEnhancements(state.lastResults.enhancements);
+        renderResultCards(state.lastResults);
+        playSuccessBeep();
+        showToast('Applied all suggested enhancements');
+      });
+
+      resetEnhBtn.addEventListener('click', () => {
+        if (!state.lastResults) return;
+        state.activeEnhancementIds = [];
+        renderEnhancements(state.lastResults.enhancements);
+        renderResultCards(state.lastResults);
+        showToast('Reset enhancements');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        rawInput.value = '';
+        hideBanner();
+        updateInputMeta();
+        resultsContainer.innerHTML = '<div class="empty-state">Type a rough question above or click an example, then press <strong>Polish My Question</strong>.</div>';
+        qualityBadge.hidden = true;
+        successTickBanner.hidden = true;
+        enhancementsContainer.hidden = true;
+        improvementsContainer.hidden = true;
+        state.lastResults = null;
+        state.activeEnhancementIds = [];
+        rawInput.focus();
+        announce('Cleared input and results.');
+      });
+
+      clearHistoryBtn.addEventListener('click', () => {
+        state.history = [];
+        storageSet('qp_history', []);
+        renderHistory();
+        showToast('History cleared');
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      soundToggle.addEventListener('click', () => {
+        applySoundSetting(!state.soundEnabled);
+        if (state.soundEnabled) {
+          playSuccessBeep();
+        }
+      });
+
+      saveApiBtn.addEventListener('click', () => {
+        const key = apiKeyInput.value.trim();
+        if (!key) {
+          showToast('Please enter an API key first');
+          return;
+        }
+        state.apiKey = key;
+        state.useAi = true;
+        useAiToggle.checked = true;
+        storageSet('qp_api_key', key);
+        storageSet('qp_use_ai', true);
+        updateApiBadges();
+        showToast('API key saved in this browser');
+      });
+
+      removeApiBtn.addEventListener('click', () => {
+        state.apiKey = '';
+        state.useAi = false;
+        apiKeyInput.value = '';
+        useAiToggle.checked = false;
+        storageSet('qp_api_key', '');
+        storageSet('qp_use_ai', false);
+        updateApiBadges();
+        showToast('API key removed. Using 10x Local Engine.');
+      });
+
+      useAiToggle.addEventListener('change', () => {
+        state.useAi = useAiToggle.checked;
+        storageSet('qp_use_ai', state.useAi);
+        updateApiBadges();
+      });
+
+      // Initialize app with Technical AI Prompt + AI Chat defaults active
+      function init() {
+        const savedTheme = storageGet('qp_theme', 'light');
+        applyTheme(savedTheme);
+
+        const savedSound = storageGet('qp_sound', true);
+        applySoundSetting(savedSound);
+
+        state.history = storageGet('qp_history', []);
+        state.apiKey = storageGet('qp_api_key', '');
+        state.useAi = storageGet('qp_use_ai', false);
+
+        // Enforce default Technical AI Prompt + AI Assistant + AI Chat on load
+        setTone('technical');
+        audienceSelect.value = 'ai';
+        formatSelect.value = 'ai_chat';
+        state.audience = 'ai';
+        state.format = 'ai_chat';
+
+        if (state.apiKey) {
+          apiKeyInput.value = state.apiKey;
+        }
+        useAiToggle.checked = Boolean(state.useAi && state.apiKey);
+        updateApiBadges();
+        renderHistory();
+
+        // Pre-populate a helpful first example so the app opens rich & immediately clear
+        rawInput.value = 'sir my website not opening in phone pls tell why error coming';
+        updateInputMeta();
+        const initialResult = buildLocalPolished(rawInput.value, state.tone, state.audience, state.format);
+        renderResults(initialResult, { playSound: false, announceResult: false });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
